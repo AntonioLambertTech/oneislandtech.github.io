@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Tulones Pajama Giveaway</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root { --red:#d90429; --ink:#111; --line:#ddd; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#fff; color:var(--ink); font-family:'Inter',sans-serif; }
+  .wrap { max-width:520px; margin:0 auto; padding:32px 20px 60px; }
+  .logo { display:block; margin:0 auto 20px; max-width:180px; }
+  h1 { font-family:'Bebas Neue',sans-serif; font-size:3rem; letter-spacing:2px; text-align:center; margin:0; line-height:1; }
+  h1 span { color:var(--red); }
+  .sub { text-align:center; margin:10px 0 28px; color:#555; }
+  label { display:block; font-family:'Bebas Neue',sans-serif; letter-spacing:1px; font-size:1.1rem; margin:16px 0 6px; }
+  input, select { width:100%; padding:13px; border:2px solid var(--line); border-radius:6px; font-size:1rem; font-family:inherit; background:#fff; }
+  input:focus, select:focus { outline:none; border-color:var(--red); }
+  .row { display:flex; gap:12px; }
+  .row > div { flex:1; }
+  button { width:100%; margin-top:26px; padding:15px; background:var(--red); color:#fff; border:0; border-radius:6px; font-family:'Bebas Neue',sans-serif; font-size:1.4rem; letter-spacing:2px; cursor:pointer; }
+  button:disabled { opacity:.6; cursor:default; }
+  .msg { margin-top:18px; padding:14px; border-radius:6px; text-align:center; display:none; font-weight:600; }
+  .msg.ok { display:block; background:#e8f7ec; color:#12632b; }
+  .msg.err { display:block; background:#fdeaea; color:#9b1c1c; }
+  .closed { text-align:center; font-family:'Bebas Neue',sans-serif; font-size:2rem; color:var(--red); display:none; margin-top:30px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a href="https://tulones.com"><img class="logo" src="TULONES-LOGO.png" alt="Tulones"></a>
+  <h1>PAJAMA <span>GIVEAWAY</span></h1>
+  <p class="sub">Sign up below. One entry per email and phone number. Limited spots.</p>
+
+  <form id="form" novalidate>
+    <div class="row">
+      <div><label for="firstName">First Name</label><input id="firstName" required></div>
+      <div><label for="lastName">Last Name</label><input id="lastName" required></div>
+    </div>
+
+    <label for="email">Email</label>
+    <input id="email" type="email" required>
+
+    <label for="phone">Phone Number</label>
+    <input id="phone" type="tel" required>
+
+    <label for="category">Pajama Set</label>
+    <select id="category" required>
+      <option value="">Select a set</option>
+      <option>Women</option>
+      <option>Men</option>
+      <option>Toddler</option>
+      <option>Kid</option>
+    </select>
+
+    <label for="pajamaSize">Size</label>
+    <select id="pajamaSize" required>
+      <option value="">Select a set first</option>
+    </select>
+
+    <button id="btn" type="submit">ENTER GIVEAWAY</button>
+    <div id="msg" class="msg"></div>
+  </form>
+  <div id="closed" class="closed">ALL SPOTS ARE TAKEN</div>
+</div>
+
+<script>
+  // PASTE YOUR NEW APPS SCRIPT /exec URL HERE
+  var SCRIPT_URL = "PASTE_NEW_DEPLOYMENT_URL_HERE";
+  var PRODUCT = "Pajamas";
+
+  var SIZES = {
+    "Women":   ["S","M","L","XL","2XL"],
+    "Men":     ["S","M","L","XL","2XL"],
+    "Toddler": ["2T","3T","4T","5T","6T"],
+    "Kid":     ["8T","10T","12T","14T"]
+  };
+
+  var $ = function (id) { return document.getElementById(id); };
+
+  $("category").addEventListener("change", function () {
+    var list = SIZES[this.value] || [];
+    $("pajamaSize").innerHTML = '<option value="">Select size</option>' +
+      list.map(function (s) { return "<option>" + s + "</option>"; }).join("");
+  });
+
+  function show(text, type) {
+    var m = $("msg");
+    m.className = "msg " + type;
+    m.textContent = text;
+  }
+
+  $("form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var f = {
+      firstName: $("firstName").value.trim(),
+      lastName:  $("lastName").value.trim(),
+      email:     $("email").value.trim(),
+      phone:     $("phone").value.trim(),
+      category:  $("category").value,
+      pajamaSize:$("pajamaSize").value
+    };
+    if (!f.firstName || !f.lastName || !f.email || !f.phone || !f.category || !f.pajamaSize) {
+      return show("Please fill out every field.", "err");
+    }
+    if (!/^\S+@\S+\.\S+$/.test(f.email)) {
+      return show("Please enter a valid email.", "err");
+    }
+
+    var body = new URLSearchParams(f);
+    body.append("action", "submit");
+    body.append("product", PRODUCT);
+
+    $("btn").disabled = true;
+    $("btn").textContent = "SUBMITTING...";
+
+    fetch(SCRIPT_URL, { method: "POST", body: body })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (d.success) {
+          $("form").reset();
+          $("pajamaSize").innerHTML = '<option value="">Select a set first</option>';
+          show("You're in! Watch your email for pickup details.", "ok");
+        } else if (d.closed) {
+          $("form").style.display = "none";
+          $("closed").style.display = "block";
+        } else if (d.duplicate) {
+          show("That " + (d.field === "phone" ? "phone number" : "email") + " has already entered.", "err");
+        } else {
+          show("Something went wrong. Please try again.", "err");
+        }
+      })
+      .catch(function () { show("Connection error. Please try again.", "err"); })
+      .finally(function () {
+        $("btn").disabled = false;
+        $("btn").textContent = "ENTER GIVEAWAY";
+      });
+  });
+</script>
+</body>
+</html>
