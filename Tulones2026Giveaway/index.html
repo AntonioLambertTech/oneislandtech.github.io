@@ -25,6 +25,16 @@
   .msg { margin-top:18px; padding:14px; border-radius:6px; text-align:center; display:none; font-weight:600; }
   .msg.ok { display:block; background:#e8f7ec; color:#12632b; }
   .msg.err { display:block; background:#fdeaea; color:#9b1c1c; }
+  .agree { display:flex; gap:10px; align-items:flex-start; margin-top:22px; font-size:.9rem; line-height:1.4; }
+  .agree input { width:auto; margin-top:3px; flex:none; }
+  .agree a { color:var(--red); }
+  .legal { margin-top:34px; border-top:1px solid var(--line); padding-top:10px; }
+  .legal details { border-bottom:1px solid var(--line); padding:12px 0; }
+  .legal summary { font-family:'Bebas Neue',sans-serif; font-size:1.2rem; letter-spacing:1px; cursor:pointer; }
+  .legal .body { font-size:.85rem; line-height:1.55; color:#333; margin-top:10px; }
+  .legal .body h3 { font-size:.9rem; margin:14px 0 4px; }
+  .legal .body p { margin:0 0 8px; }
+  .legal .body ul { margin:0 0 8px; padding-left:20px; }
   .closed { text-align:center; font-family:'Bebas Neue',sans-serif; font-size:2rem; color:var(--ink); display:none; margin-top:18px; letter-spacing:1px; }
 </style>
 </head>
@@ -60,9 +70,115 @@
       <option value="">Select a set first</option>
     </select>
 
+    <label class="agree" style="font-family:'Inter',sans-serif;letter-spacing:0;font-size:.9rem">
+      <input type="checkbox" id="agree">
+      <span>I am 18 or older and I agree to the
+        <a href="#rules" data-open="rules">Official Rules</a> and the
+        <a href="#privacy" data-open="privacy">Privacy Policy</a>.</span>
+    </label>
+
     <button id="btn" type="submit">ENTER GIVEAWAY</button>
     <div id="msg" class="msg"></div>
   </form>
+
+  <div class="legal" id="legal">
+    <details id="rules">
+      <summary>OFFICIAL RULES AND TERMS</summary>
+      <div class="body">
+        <p><i>Last updated: December 1, 2026</i></p>
+
+        <h3>1. Sponsor</h3>
+        <p>This giveaway is run by Tulones, based in Atlanta, Georgia ("Tulones", "we", "us").</p>
+
+        <h3>2. No purchase necessary</h3>
+        <p>Entering is free. You do not need to buy anything or pay anything to enter or to receive a gift.</p>
+
+        <h3>3. Who can enter</h3>
+        <ul>
+          <li>You must be 18 or older and a legal resident of the United States.</li>
+          <li>Toddler and Kid sets must be registered by a parent or legal guardian.</li>
+          <li>Tulones owners, employees, and their immediate family members are not eligible.</li>
+        </ul>
+
+        <h3>4. How to enter</h3>
+        <ul>
+          <li>Complete every field on the registration form with accurate information.</li>
+          <li>Limit one entry per person and one entry per email address. An email address that has already registered will be rejected.</li>
+          <li>Using false information, multiple email addresses, bots, or any automated method to enter may result in disqualification.</li>
+        </ul>
+
+        <h3>5. Gifts</h3>
+        <ul>
+          <li>The gifts are free Tulones pajama sets in the categories Women, Men, Toddler, and Kid, in the sizes shown on the registration form.</li>
+          <li>Quantities are limited and available while supplies last. Once a size or category is gone, it is no longer available to select.</li>
+          <li>The size you choose at registration is the size reserved for you. Tulones cannot guarantee changes or exchanges.</li>
+          <li>Gifts have no cash value, cannot be exchanged for cash, and cannot be transferred.</li>
+        </ul>
+
+        <h3>6. Confirmation and pickup</h3>
+        <ul>
+          <li>After you register, you will receive a confirmation email with a confirmation code. Keep it, because you may need it to claim your gift.</li>
+          <li>Pickup or shipping details will be sent to the email address you registered with. Make sure it is correct and check your spam folder.</li>
+          <li>Tulones may verify entries before gifts are released. A gift that is not claimed within the time announced by Tulones may be forfeited.</li>
+        </ul>
+
+        <h3>7. Disqualification and changes</h3>
+        <p>Tulones may disqualify any entry that breaks these rules or that we reasonably believe is fraudulent, duplicated, or abusive. Tulones may change, pause, or end this giveaway at any time, including if technical problems or other issues affect its fairness or operation.</p>
+
+        <h3>8. Liability</h3>
+        <p>Gifts are provided as is. To the fullest extent allowed by law, Tulones is not responsible for late, lost, or incomplete entries, email or network problems, or technical failures of any kind, and is not liable for any loss or damage connected to this giveaway or to using a gift. You are responsible for any taxes that may apply to a gift you receive.</p>
+
+        <h3>9. Governing law</h3>
+        <p>These rules are governed by the laws of the State of Georgia, USA. This giveaway is void where prohibited by law.</p>
+
+        <h3>10. Changes to these rules</h3>
+        <p>We may update these rules. The version on this page when you register applies to your entry.</p>
+
+        <h3>11. Questions</h3>
+        <p>Respond to Confirmation Email.</p>
+      </div>
+    </details>
+
+    <details id="privacy">
+      <summary>PRIVACY POLICY</summary>
+      <div class="body">
+        <p><i>Last updated: December 1, 2026</i></p>
+
+        <h3>What we collect</h3>
+        <p>When you register we collect your first and last name, email address, phone number, the pajama set (Women, Men, Toddler, or Kid) and size you choose, the date and time of your registration, and a confirmation code we create for you. Our website host may also keep standard technical logs, such as your IP address, which we do not control.</p>
+
+        <h3>How we use it</h3>
+        <ul>
+          <li>To run the giveaway and confirm your registration.</li>
+          <li>To send you your confirmation email, pickup or shipping details, and other messages about this giveaway.</li>
+          <li>To prevent duplicate, fake, or abusive entries.</li>
+          <li>To answer your questions.</li>
+        </ul>
+        <p>We will not use your email address for other marketing unless you agree to it.</p>
+
+        <h3>Who handles your information</h3>
+        <p>We use trusted services to run this giveaway: Google (Google Sheets and Apps Script) to store entries, Mailgun to send emails, and GitHub Pages to host this page. They process your information only to provide those services. We do not sell or rent your personal information.</p>
+
+        <h3>How long we keep it</h3>
+        <p>We keep your information only as long as we need it to run the giveaway, hand out gifts, and handle related questions or disputes. After that, we delete it.</p>
+
+        <h3>Security</h3>
+        <p>We take reasonable steps to protect your information. No method of storing or sending information online is completely secure, so we cannot guarantee absolute security.</p>
+
+        <h3>Children</h3>
+        <p>This page is not meant for children under 13, and we do not knowingly collect information from them. Toddler and Kid sets must be registered by a parent or guardian, and we collect only the set and size, not the child's name or any other detail.</p>
+
+        <h3>Your choices</h3>
+        <p>You can ask us to show you, correct, or delete the information we hold about you by contacting us below. We will respond as soon as we reasonably can.</p>
+
+        <h3>Changes</h3>
+        <p>We may update this policy. The version on this page when you register applies to your entry.</p>
+
+        <h3>Contact</h3>
+        <p>Respond to Confirmation Email</b>.</p>
+      </div>
+    </details>
+  </div>
   <div id="closed" class="closed">GIVEAWAY HAS ENDED</div>
 </div>
 
@@ -105,11 +221,22 @@
         if (!anyStock && Object.keys(INVENTORY).length) {
           $("form").style.display = "none";
           document.querySelector(".sub").style.display = "none";
+          $("legal").style.display = "none";
           $("closed").style.display = "block";
         }
       })
       .catch(function () { show("Could not load sizes. Please refresh the page.", "err"); });
   }
+
+  // Links in the checkbox open the matching Rules / Privacy section
+  Array.prototype.forEach.call(document.querySelectorAll("[data-open]"), function (a) {
+    a.addEventListener("click", function (ev) {
+      ev.preventDefault();
+      var d = $(a.getAttribute("data-open"));
+      d.open = true;
+      d.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
 
   $("category").addEventListener("change", renderSizes);
   loadInventory();
@@ -135,6 +262,9 @@
     }
     if (!/^\S+@\S+\.\S+$/.test(f.email)) {
       return show("Please enter a valid email.", "err");
+    }
+    if (!$("agree").checked) {
+      return show("Please confirm you are 18+ and agree to the Official Rules and Privacy Policy.", "err");
     }
 
     var body = new URLSearchParams(f);
