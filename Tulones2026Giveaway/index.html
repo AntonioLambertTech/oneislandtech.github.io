@@ -68,23 +68,51 @@
 
 <script>
   // PASTE YOUR NEW APPS SCRIPT /exec URL HERE
-  var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyrxaub9nL2COINNC8PUEe5mkmUweZP1zXRwPwkFyQGNTNWsuYSmPIqcWH-f76xtch6/exec";
-  var PRODUCT = "Pajamas";
+  var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwYANtJRcV9gLN_-kdgw4A92CXw5L-Oo77S4et7N6Yj5Mswf2JPjfHTzk34Eyu_Basq/exec";
 
-  var SIZES = {
-    "Women":   ["S","M","L","XL","2XL"],
-    "Men":     ["S","M","L","XL","2XL"],
-    "Toddler": ["2T","3T","4T","5T","6T"],
-    "Kid":     ["8T","10T","12T","14T"]
-  };
+  var INVENTORY = {};   // { Women: { S: 4, M: 0, ... }, ... } loaded live from the Sheet
 
   var $ = function (id) { return document.getElementById(id); };
 
-  $("category").addEventListener("change", function () {
-    var list = SIZES[this.value] || [];
-    $("pajamaSize").innerHTML = '<option value="">Select size</option>' +
-      list.map(function (s) { return "<option>" + s + "</option>"; }).join("");
-  });
+  function renderSizes() {
+    var sizes = INVENTORY[$("category").value] || {};
+    var html = '<option value="">Select size</option>';
+    Object.keys(sizes).forEach(function (s) {
+      var out = sizes[s] <= 0;
+      html += '<option value="' + s + '"' + (out ? " disabled" : "") + ">" +
+              s + (out ? " (sold out)" : "") + "</option>";
+    });
+    $("pajamaSize").innerHTML = html;
+  }
+
+  function loadInventory() {
+    return fetch(SCRIPT_URL + "?action=inventory")
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        INVENTORY = d.inventory || {};
+        var cat = $("category"), prev = cat.value;
+        var html = '<option value="">Select a set</option>';
+        var anyStock = false;
+        Object.keys(INVENTORY).forEach(function (c) {
+          var total = 0;
+          Object.keys(INVENTORY[c]).forEach(function (s) { total += INVENTORY[c][s]; });
+          if (total > 0) anyStock = true;
+          html += '<option value="' + c + '"' + (total <= 0 ? " disabled" : "") + ">" +
+                  c + (total <= 0 ? " (sold out)" : "") + "</option>";
+        });
+        cat.innerHTML = html;
+        cat.value = prev;
+        renderSizes();
+        if (!anyStock && Object.keys(INVENTORY).length) {
+          $("form").style.display = "none";
+          $("closed").style.display = "block";
+        }
+      })
+      .catch(function () { show("Could not load sizes. Please refresh the page.", "err"); });
+  }
+
+  $("category").addEventListener("change", renderSizes);
+  loadInventory();
 
   function show(text, type) {
     var m = $("msg");
@@ -111,7 +139,6 @@
 
     var body = new URLSearchParams(f);
     body.append("action", "submit");
-    body.append("product", PRODUCT);
 
     $("btn").disabled = true;
     $("btn").textContent = "SUBMITTING...";
@@ -121,13 +148,17 @@
       .then(function (d) {
         if (d.success) {
           $("form").reset();
-          $("pajamaSize").innerHTML = '<option value="">Select a set first</option>';
           show("You're in! Watch your email for pickup details.", "ok");
-        } else if (d.closed) {
-          $("form").style.display = "none";
-          $("closed").style.display = "block";
+          loadInventory();
         } else if (d.duplicate) {
-          show("That " + (d.field === "phone" ? "phone number" : "email") + " has already entered.", "err");
+          show("That email has already been used to register.", "err");
+        } else if (d.soldOut) {
+          show("Sorry, that size just sold out. Please pick another.", "err");
+          loadInventory();
+        } else if (d.missing) {
+          show("Please fill out every field.", "err");
+        } else if (d.invalid) {
+          show("Please check your " + d.field + " and try again.", "err");
         } else {
           show("Something went wrong. Please try again.", "err");
         }
