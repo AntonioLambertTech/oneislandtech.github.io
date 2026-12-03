@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0a0a0a">
+<title>Tulones Electric Bike Raffle</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#0a0a0a; --field:#17171b; --line:#2c2c33; --text:#f4f4f6; --muted:#9b9ba6; --red:#d90429; --red-text:#ff4560; }
+  * { box-sizing:border-box; }
+  html { color-scheme:dark; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:'Inter',sans-serif; }
+  .wrap { max-width:440px; margin:0 auto; padding:36px 20px 60px; }
+
+  .logo-chip { display:block; width:max-content; margin:0 auto 28px; background:#fff; border-radius:10px; padding:9px 16px; }
+  .logo-chip img { display:block; height:42px; width:auto; }
+
+  h1 { font-family:'Bebas Neue',sans-serif; font-weight:400; font-size:3.2rem; line-height:.95; letter-spacing:2px; text-align:center; margin:0; }
+  h1 span { color:var(--red-text); }
+  .sub { text-align:center; color:var(--muted); margin:12px 0 30px; line-height:1.5; }
+
+  label.f { display:block; font-size:.78rem; color:var(--muted); margin:16px 0 6px; }
+  input, select { width:100%; padding:14px; background:var(--field); color:var(--text); border:1px solid var(--line); border-radius:8px; font-size:1rem; font-family:inherit; }
+  input::placeholder { color:#5d5d68; }
+  input:focus, select:focus { outline:none; border-color:var(--red); }
+  select option { background:#17171b; color:var(--text); }
+  .row { display:flex; gap:12px; }
+  .row > div { flex:1; min-width:0; }
+
+  .agree { display:flex; gap:10px; align-items:flex-start; margin-top:22px; font-size:.84rem; line-height:1.45; color:var(--muted); cursor:pointer; }
+  .agree input { width:18px; height:18px; margin-top:2px; flex:none; accent-color:var(--red); }
+  .agree a { color:var(--red-text); }
+
+  button#btn { width:100%; margin-top:22px; padding:15px; background:var(--red); color:#fff; border:0; border-radius:8px; font-family:'Bebas Neue',sans-serif; font-size:1.5rem; letter-spacing:2px; cursor:pointer; }
+  button#btn:hover { filter:brightness(1.1); }
+  button#btn:disabled { opacity:.55; cursor:default; }
+
+  .msg { margin-top:16px; padding:13px; border-radius:8px; text-align:center; display:none; font-weight:600; font-size:.92rem; }
+  .msg.ok  { display:block; background:rgba(74,222,128,.10); border:1px solid rgba(74,222,128,.4); color:#6ee7a0; }
+  .msg.err { display:block; background:rgba(217,4,41,.14); border:1px solid rgba(217,4,41,.5); color:#ff8a96; }
+
+  .closed { display:none; text-align:center; margin-top:14px; font-family:'Bebas Neue',sans-serif; font-size:2.2rem; letter-spacing:2px; color:var(--red-text); }
+
+  .legal { margin-top:36px; border-top:1px solid var(--line); }
+  .legal details { border-bottom:1px solid var(--line); padding:0; }
+  .legal summary { cursor:pointer; padding:14px 0; font-size:.85rem; color:var(--muted); list-style:none; }
+  .legal summary::-webkit-details-marker { display:none; }
+  .legal details[open] summary { color:var(--text); }
+  .legal .body { font-size:.82rem; line-height:1.6; color:#c2c2cb; padding-bottom:14px; }
+  .legal .body h3 { font-size:.82rem; margin:14px 0 4px; color:var(--text); }
+  .legal .body p { margin:0 0 8px; }
+  .legal .body ul { margin:0 0 8px; padding-left:20px; }
+  .legal .body b { color:var(--text); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="logo-chip" href="https://tulones.com"><img src="/TULONES-LOGO.png" alt="Tulones"></a>
+
+  <div id="intro">
+    <h1>ELECTRIC BIKE <span>RAFFLE</span></h1>
+    <p class="sub">Enter for a chance to win 1 of 20 electric bikes.<br>Free to enter. Winners are picked at random.</p>
+  </div>
+
+  <form id="form" novalidate>
+    <div class="row">
+      <div><label class="f" for="firstName">First name</label><input id="firstName" autocomplete="given-name" required></div>
+      <div><label class="f" for="lastName">Last name</label><input id="lastName" autocomplete="family-name" required></div>
+    </div>
+
+    <label class="f" for="email">Email</label>
+    <input id="email" type="email" autocomplete="email" required>
+
+    <label class="f" for="phone">Phone number</label>
+    <input id="phone" type="tel" autocomplete="tel" required>
+
+    <label class="f" for="state">State</label>
+    <select id="state" required>
+        <option value="">Select your state</option>
+        <option value="AL">Alabama</option><option value="AK">Alaska</option><option value="AZ">Arizona</option>
+        <option value="AR">Arkansas</option><option value="CA">California</option><option value="CO">Colorado</option>
+        <option value="CT">Connecticut</option><option value="DE">Delaware</option><option value="DC">District of Columbia</option>
+        <option value="FL">Florida</option><option value="GA">Georgia</option><option value="HI">Hawaii</option>
+        <option value="ID">Idaho</option><option value="IL">Illinois</option><option value="IN">Indiana</option>
+        <option value="IA">Iowa</option><option value="KS">Kansas</option><option value="KY">Kentucky</option>
+        <option value="LA">Louisiana</option><option value="ME">Maine</option><option value="MD">Maryland</option>
+        <option value="MA">Massachusetts</option><option value="MI">Michigan</option><option value="MN">Minnesota</option>
+        <option value="MS">Mississippi</option><option value="MO">Missouri</option><option value="MT">Montana</option>
+        <option value="NE">Nebraska</option><option value="NV">Nevada</option><option value="NH">New Hampshire</option>
+        <option value="NJ">New Jersey</option><option value="NM">New Mexico</option><option value="NY">New York</option>
+        <option value="NC">North Carolina</option><option value="ND">North Dakota</option><option value="OH">Ohio</option>
+        <option value="OK">Oklahoma</option><option value="OR">Oregon</option><option value="PA">Pennsylvania</option>
+        <option value="RI">Rhode Island</option><option value="SC">South Carolina</option><option value="SD">South Dakota</option>
+        <option value="TN">Tennessee</option><option value="TX">Texas</option><option value="UT">Utah</option>
+        <option value="VT">Vermont</option><option value="VA">Virginia</option><option value="WA">Washington</option>
+        <option value="WV">West Virginia</option><option value="WI">Wisconsin</option><option value="WY">Wyoming</option>
+      </select>
+
+    <label class="agree">
+      <input type="checkbox" id="agree">
+      <span>I am 18 or older and I agree to the
+        <a href="#rules" data-open="rules">Official Rules</a> and the
+        <a href="#privacy" data-open="privacy">Privacy Policy</a>.</span>
+    </label>
+
+    <button id="btn" type="submit">ENTER TO WIN</button>
+    <div id="msg" class="msg"></div>
+  </form>
+
+  <div id="closed" class="closed">ENTRIES ARE CLOSED</div>
+
+  <div class="legal" id="legal">
+    <details id="rules">
+      <summary>OFFICIAL RULES AND TERMS</summary>
+      <div class="body">
+        <p><i>Last updated: December 2, 2026</i></p>
+
+        <h3>1. Sponsor</h3>
+        <p>This raffle is run by Tulones, based in Atlanta, Georgia ("Tulones", "we", "us").</p>
+
+        <h3>2. No purchase necessary</h3>
+        <p>Entering is free. You do not need to buy or pay anything to enter or to win.</p>
+
+        <h3>3. Who can enter</h3>
+        <ul>
+          <li>You must be 18 or older and a legal resident of the United States.</li>
+          <li>Tulones owners, employees, and their immediate family members are not eligible.</li>
+        </ul>
+
+        <h3>4. How to enter</h3>
+        <ul>
+          <li>Complete every field on the entry form with accurate information.</li>
+          <li>Limit one entry per person and one entry per email address. An email address that has already entered will be rejected.</li>
+          <li>Using false information, multiple email addresses, bots, or any automated method may result in disqualification.</li>
+        </ul>
+
+        <h3>5. Prizes</h3>
+        <p>There are 20 prizes. Each prize is one electric bike. Prizes have no cash value and cannot be exchanged for cash or transferred.</p>
+
+        <h3>6. Winner selection</h3>
+        <ul>
+          <li>After entries close, winners will be chosen at random from all eligible entries. The drawing will take place on or about <b>DRAWING_DATE_HERE</b>.</li>
+          <li>Your chance of winning depends on the number of eligible entries received.</li>
+          <li>Winners will be notified by email at the address used to enter. Check your spam folder.</li>
+          <li>A winner must respond and follow the claim instructions in the email by the deadline stated there. If a winner does not respond in time or cannot be reached, the prize may go to an alternate winner chosen at random.</li>
+        </ul>
+
+        <h3>7. Disqualification and changes</h3>
+        <p>Tulones may disqualify any entry that breaks these rules or that we reasonably believe is fraudulent, duplicated, or abusive. Tulones may change, pause, or end this raffle at any time.</p>
+
+        <h3>8. Liability</h3>
+        <p>Prizes are provided as is. To the fullest extent allowed by law, Tulones is not responsible for late, lost, or incomplete entries, email or network problems, or technical failures, and is not liable for any loss, injury, or damage connected to this raffle or to using a prize. Winners are responsible for any taxes that may apply.</p>
+
+        <h3>9. Governing law</h3>
+        <p>These rules are governed by the laws of the State of Georgia, USA. This raffle is void where prohibited by law.</p>
+
+        <h3>10. Questions</h3>
+        <p>Contact Tulones at <b>CONTACT_EMAIL_HERE</b>.</p>
+      </div>
+    </details>
+
+    <details id="privacy">
+      <summary>PRIVACY POLICY</summary>
+      <div class="body">
+        <p><i>Last updated: December 2, 2026</i></p>
+
+        <h3>What we collect</h3>
+        <p>When you enter we collect your first and last name, email address, phone number, state, the date and time of your entry, and an entry code we create for you. Our website host may also keep standard technical logs, such as your IP address, which we do not control.</p>
+
+        <h3>How we use it</h3>
+        <ul>
+          <li>To run the raffle, confirm your entry, and select and contact winners.</li>
+          <li>To prevent duplicate, fake, or abusive entries.</li>
+          <li>To answer your questions.</li>
+        </ul>
+        <p>We will not use your email address for other marketing unless you agree to it.</p>
+
+        <h3>Who handles your information</h3>
+        <p>We use trusted services to run this raffle: Google (Google Sheets and Apps Script) to store entries, Mailgun to send emails, and GitHub Pages to host this page. They process your information only to provide those services. We do not sell or rent your personal information.</p>
+
+        <h3>How long we keep it</h3>
+        <p>We keep your information only as long as we need it to run the raffle, award prizes, and handle related questions. After that, we delete it.</p>
+
+        <h3>Security</h3>
+        <p>We take reasonable steps to protect your information. No method of storing or sending information online is completely secure, so we cannot guarantee absolute security.</p>
+
+        <h3>Children</h3>
+        <p>This raffle is for people 18 and older. We do not knowingly collect information from anyone under 18.</p>
+
+        <h3>Your choices</h3>
+        <p>You can ask us to show you, correct, or delete the information we hold about you by contacting us below.</p>
+
+        <h3>Contact</h3>
+        <p>Tulones, Atlanta, Georgia. Email: <b>CONTACT_EMAIL_HERE</b>.</p>
+      </div>
+    </details>
+  </div>
+</div>
+
+<script>
+  // PASTE YOUR APPS SCRIPT WEB APP /exec URL HERE (same URL as the pajama giveaway)
+  var SCRIPT_URL = "PASTE_NEW_DEPLOYMENT_URL_HERE";
+
+  var $ = function (id) { return document.getElementById(id); };
+
+  function show(text, type) {
+    var m = $("msg");
+    m.className = "msg " + type;
+    m.textContent = text;
+  }
+
+  function showClosed() {
+    $("form").style.display = "none";
+    $("intro").style.display = "none";
+    $("closed").style.display = "block";
+  }
+
+  // Check whether entries are still open
+  fetch(SCRIPT_URL + "?action=ebikeStatus")
+    .then(function (r) { return r.json(); })
+    .then(function (d) { if (d.open === false) showClosed(); })
+    .catch(function () {});
+
+  // Links in the checkbox open the matching Rules / Privacy section
+  Array.prototype.forEach.call(document.querySelectorAll("[data-open]"), function (a) {
+    a.addEventListener("click", function (ev) {
+      ev.preventDefault();
+      var d = $(a.getAttribute("data-open"));
+      d.open = true;
+      d.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
+
+  $("form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var f = {
+      firstName: $("firstName").value.trim(),
+      lastName:  $("lastName").value.trim(),
+      email:     $("email").value.trim(),
+      phone:     $("phone").value.trim(),
+      state:     $("state").value
+    };
+    if (!f.firstName || !f.lastName || !f.email || !f.phone || !f.state) {
+      return show("Please fill out every field.", "err");
+    }
+    if (!/^\S+@\S+\.\S+$/.test(f.email)) {
+      return show("Please enter a valid email.", "err");
+    }
+    if (f.phone.replace(/\D/g, "").length < 10) {
+      return show("Please enter a valid phone number.", "err");
+    }
+    if (!$("agree").checked) {
+      return show("Please confirm you are 18+ and agree to the Official Rules and Privacy Policy.", "err");
+    }
+
+    var body = new URLSearchParams(f);
+    body.append("action", "ebike");
+
+    $("btn").disabled = true;
+    $("btn").textContent = "SUBMITTING...";
+
+    fetch(SCRIPT_URL, { method: "POST", body: body })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (d.success) {
+          $("form").reset();
+          show("You're entered! Good luck. Watch your email for updates.", "ok");
+        } else if (d.closed) {
+          showClosed();
+        } else if (d.duplicate) {
+          show("That email has already entered.", "err");
+        } else if (d.restricted) {
+          show("Sorry, this raffle is not available in your state.", "err");
+        } else if (d.missing) {
+          show("Please fill out every field.", "err");
+        } else if (d.invalid) {
+          show("Please check your " + d.field + " and try again.", "err");
+        } else {
+          show("Something went wrong. Please try again.", "err");
+        }
+      })
+      .catch(function () { show("Connection error. Please try again.", "err"); })
+      .finally(function () {
+        $("btn").disabled = false;
+        $("btn").textContent = "ENTER TO WIN";
+      });
+  });
+</script>
+</body>
+</html>
