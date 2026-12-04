@@ -20,6 +20,7 @@
 
   h1 { font-family:'Bebas Neue',sans-serif; font-weight:400; font-size:3.2rem; line-height:.95; letter-spacing:2px; text-align:center; margin:0; }
   h1 span { color:var(--red-text); }
+  .hero { display:block; width:100%; height:auto; border-radius:12px; margin:18px 0 6px; }
   .sub { text-align:center; color:var(--muted); margin:12px 0 30px; line-height:1.5; }
 
   label.f { display:block; font-size:.78rem; color:var(--muted); margin:16px 0 6px; }
@@ -62,6 +63,7 @@
 
   <div id="intro">
     <h1>ELECTRIC BIKE <span>RAFFLE</span></h1>
+    <img class="hero" src="bike.png" alt="Electric bike up for raffle" width="1320" height="952">
     <p class="sub">Enter for a chance to win 1 of 20 electric bikes.<br>Free to enter. Winners are picked at random.</p>
   </div>
 
@@ -76,6 +78,11 @@
 
     <label class="f" for="phone">Phone number</label>
     <input id="phone" type="tel" autocomplete="tel" required>
+
+    <div style="position:absolute;left:-9999px;height:0;overflow:hidden" aria-hidden="true">
+      <label for="website">Leave this empty</label>
+      <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+    </div>
 
     <label class="agree">
       <input type="checkbox" id="agree">
@@ -111,7 +118,7 @@
         <h3>4. How to enter</h3>
         <ul>
           <li>Complete every field on the entry form with accurate information.</li>
-          <li>Limit one entry per person and one entry per email address. An email address that has already entered will be rejected.</li>
+          <li>Limit one entry per person, one per email address, and one per phone number. An email address or phone number that has already entered will be rejected.</li>
           <li>Using false information, multiple email addresses, bots, or any automated method may result in disqualification.</li>
         </ul>
 
@@ -180,7 +187,7 @@
 
 <script>
   // PASTE YOUR APPS SCRIPT WEB APP /exec URL HERE (same URL as the pajama giveaway)
-  var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyS7HLx0i10gbiT1Pnhr3H-8QjfghUNbLzA_2gI0ywsMiBuJEWZ4aFy9nPe_4GqGxzd/exec";
+  var SCRIPT_URL = "PASTE_NEW_DEPLOYMENT_URL_HERE";
 
   var $ = function (id) { return document.getElementById(id); };
 
@@ -212,6 +219,7 @@
     });
   });
 
+  var pageLoaded = Date.now();
   $("form").addEventListener("submit", function (e) {
     e.preventDefault();
     var f = {
@@ -235,6 +243,8 @@
 
     var body = new URLSearchParams(f);
     body.append("action", "ebike");
+    body.append("website", $("website").value);
+    body.append("t", String(Date.now() - pageLoaded));
 
     $("btn").disabled = true;
     $("btn").textContent = "SUBMITTING...";
@@ -248,7 +258,7 @@
         } else if (d.closed) {
           showClosed();
         } else if (d.duplicate) {
-          show("That email has already entered.", "err");
+          show(d.field === "phone number" ? "That phone number has already entered." : "That email has already entered.", "err");
         } else if (d.missing) {
           show("Please fill out every field.", "err");
         } else if (d.invalid) {
