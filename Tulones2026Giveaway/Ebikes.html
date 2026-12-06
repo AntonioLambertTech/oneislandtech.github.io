@@ -63,7 +63,7 @@
   <div id="intro">
     <h1>ELECTRIC BIKE <span>RAFFLE</span></h1>
     <img class="hero" src="/ebike.png" alt="Electric bike up for raffle" width="1320" height="952">
-    <p class="sub">Enter for a chance to win 1 of 20 electric bikes.<br>Free to enter. Winners are picked at random.</p>
+    <p class="sub">Christmas giveaway for single moms. Enter for a chance to win 1 of 20 electric bikes for your child.<br>Free to enter. Winners are picked at random.</p>
   </div>
 
   <form id="form" novalidate>
@@ -78,6 +78,29 @@
     <label class="f" for="phone">Phone number</label>
     <input id="phone" type="tel" autocomplete="tel" required>
 
+    <label class="f" for="childAge">Age of the child the bike is for</label>
+    <select id="childAge" required>
+      <option value="">Select age</option>
+      <option value="0">Under 1</option>
+      <option value="1">1</option>
+      <option value="2">2</option>
+      <option value="3">3</option>
+      <option value="4">4</option>
+      <option value="5">5</option>
+      <option value="6">6</option>
+      <option value="7">7</option>
+      <option value="8">8</option>
+      <option value="9">9</option>
+      <option value="10">10</option>
+      <option value="11">11</option>
+      <option value="12">12</option>
+      <option value="13">13</option>
+      <option value="14">14</option>
+      <option value="15">15</option>
+      <option value="16">16</option>
+      <option value="17">17</option>
+    </select>
+
     <div style="position:absolute;left:-9999px;height:0;overflow:hidden" aria-hidden="true">
       <label for="website">Leave this empty</label>
       <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
@@ -85,7 +108,7 @@
 
     <label class="agree">
       <input type="checkbox" id="agree">
-      <span>I am 18 or older and I agree to the
+      <span>I am 18 or older, a single mom, and I agree to the
         <a href="#rules" data-open="rules">Official Rules</a> and the
         <a href="#privacy" data-open="privacy">Privacy Policy</a>.</span>
     </label>
@@ -110,7 +133,8 @@
 
         <h3>3. Who can enter</h3>
         <ul>
-          <li>You must be 18 or older and a legal resident of the United States.</li>
+          <li>You must be 18 or older and a single mother (or single parent) of a child age 17 or younger.</li>
+          <li>You must be a legal resident of the United States.</li>
           <li>Tulones owners, employees, and their immediate family members are not eligible.</li>
         </ul>
 
@@ -152,7 +176,7 @@
         <p><i>Last updated: December 2, 2026</i></p>
 
         <h3>What we collect</h3>
-        <p>When you enter we collect your first and last name, email address, phone number, the date and time of your entry, and an entry code we create for you. Our website host may also keep standard technical logs, such as your IP address, which we do not control.</p>
+        <p>When you enter we collect your first and last name, email address, phone number, the date and time of your entry, your child\u2019s age, and an entry code we create for you. Our website host may also keep standard technical logs, such as your IP address, which we do not control.</p>
 
         <h3>How we use it</h3>
         <ul>
@@ -172,7 +196,7 @@
         <p>We take reasonable steps to protect your information. No method of storing or sending information online is completely secure, so we cannot guarantee absolute security.</p>
 
         <h3>Children</h3>
-        <p>This raffle is for people 18 and older. We do not knowingly collect information from anyone under 18.</p>
+        <p>This raffle is for adults 18 and older. We only ask for the age of the child the prize is for (a number, no name), and we do not knowingly collect personal information from anyone under 18.</p>
 
         <h3>Your choices</h3>
         <p>You can ask us to show you, correct, or delete the information we hold about you by contacting Tulones through the email we send you.</p>
@@ -225,10 +249,14 @@
       firstName: $("firstName").value.trim(),
       lastName:  $("lastName").value.trim(),
       email:     $("email").value.trim(),
-      phone:     $("phone").value.trim()
+      phone:     $("phone").value.trim(),
+      childAge:  $("childAge").value
     };
     if (!f.firstName || !f.lastName || !f.email || !f.phone) {
       return show("Please fill out every field.", "err");
+    }
+    if (f.childAge === "") {
+      return show("Please select your child's age.", "err");
     }
     if (!/^\S+@\S+\.\S+$/.test(f.email)) {
       return show("Please enter a valid email.", "err");
@@ -237,7 +265,7 @@
       return show("Please enter a valid phone number.", "err");
     }
     if (!$("agree").checked) {
-      return show("Please confirm you are 18+ and agree to the Official Rules and Privacy Policy.", "err");
+      return show("Please confirm you are 18+, a single mom, and agree to the Official Rules and Privacy Policy.", "err");
     }
 
     var body = new URLSearchParams(f);
